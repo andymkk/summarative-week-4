@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordly Dictionary - Language Learning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-book-open"></i> Wordly Dictionary</h1>
+            <p class="tagline">Your interactive language learning companion</p>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <main>
+            <!-- Search Section -->
+            <section class="search-section" aria-labelledby="search-title">
+                <h2 id="search-title" class="section-title">Discover Word Meanings</h2>
+                <form id="search-form" class="search-form">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="word-input" 
+                            placeholder="Enter a word (e.g., 'serendipity', 'ephemeral')"
+                            aria-label="Enter a word to search"
+                            required
+                        >
+                        <button type="submit" id="search-btn" class="search-btn" aria-label="Search word">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                    <div class="search-hints">
+                        <span>Try: eloquent, perseverance, quintessential</span>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" aria-labelledby="results-title">
+                <div class="section-header">
+                    <h2 id="results-title" class="section-title">Word Details</h2>
+                    <button id="clear-btn" class="clear-btn" style="display: none;">
+                        <i class="fas fa-times"></i> Clear Results
+                    </button>
+                </div>
+                
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Searching for word definition...</p>
+                </div>
+                
+                <div id="error-message" class="error-message" style="display: none;" role="alert">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p id="error-text">Word not found. Please try another word.</p>
+                </div>
+                
+                <div id="results-container" class="results-container">
+                    <!-- Dynamic content will be inserted here -->
+                    <div class="welcome-message">
+                        <i class="fas fa-language fa-3x"></i>
+                        <h3>Welcome to Wordly Dictionary</h3>
+                        <p>Enter a word in the search box above to get definitions, pronunciation, synonyms, and more!</p>
+                        <div class="word-examples">
+                            <button class="example-word" data-word="serendipity">serendipity</button>
+                            <button class="example-word" data-word="eloquent">eloquent</button>
+                            <button class="example-word" data-word="ephemeral">ephemeral</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Favorites Section -->
+            <section class="favorites-section" aria-labelledby="favorites-title">
+                <div class="section-header">
+                    <h2 id="favorites-title" class="section-title">
+                        <i class="fas fa-star"></i> Saved Words
+                    </h2>
+                    <button id="clear-favorites" class="clear-btn" style="display: none;">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+                <div id="favorites-container" class="favorites-container">
+                    <p class="empty-favorites">No saved words yet. Click the star icon on any word to save it here.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by <a href="https://dictionaryapi.dev/" target="_blank">Free Dictionary API</a></p>
+            <p class="copyright">© 2023 Wordly Language Learning Platform</p>
+        </footer>
+    </div>
+
+    <!-- Audio player (hidden) -->
+    <audio id="pronunciation-audio" style="display: none;"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
